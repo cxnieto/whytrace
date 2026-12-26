@@ -1,0 +1,10 @@
+{
+  "name": "whytrace",
+  "version": "0.1.0",
+  "description": "Click a wrong value in a React app and see the line that caused it.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "exports": { ".": "./vite.js", "./runtime": "./runtime.js" },
+  "dependencies": { "@babel/core": "^7.26.0", "@babel/plugin-syntax-jsx": "^7.25.0", "@babel/preset-typescript": "^7.26.0" }
+}

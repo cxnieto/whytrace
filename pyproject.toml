@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "whytrace"
+version = "0.1.0"
+description = "Click a wrong value in your web app and see the line, query or data change that caused it."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Christian Xavier Nieto" }]
+requires-python = ">=3.11"
+dependencies = ["sqlglot>=25"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "fastapi>=0.115", "uvicorn>=0.30", "httpx>=0.27", "playwright>=1.45"]
+
+[project.urls]
+Repository = "https://github.com/cxnieto/whytrace"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/whytrace"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E731"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "demo"]

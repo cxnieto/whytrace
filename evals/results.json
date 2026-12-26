@@ -1,0 +1,886 @@
+{
+ "summary": {
+  "bugs": 50,
+  "wrong_text": 47,
+  "first": 38,
+  "listed": 2,
+  "wrong": 0,
+  "none": 7,
+  "median_seconds": 6.33,
+  "median_questions": 0
+ },
+ "bugs": [
+  {
+   "fault": 0,
+   "file": "shop/pricing.py",
+   "bug": "TAX = 0.07 -> TAX = 0.7",
+   "shown": "$83.79",
+   "expected": "$8.38",
+   "seconds": 6.95,
+   "tried": 127,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`0.7` should be `0.07`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 1,
+   "file": "shop/pricing.py",
+   "bug": "FREE_SHIPPING_FROM = 100 -> FREE_SHIPPING_FROM = 1000",
+   "shown": "$8.00",
+   "expected": "Free",
+   "seconds": 7.17,
+   "tried": 136,
+   "fixes": 12,
+   "asked": 1,
+   "left": 9,
+   "says": [
+    "`-` should be `*`",
+    "`1000` should be `1`",
+    "`1000` should be `0`"
+   ],
+   "rank": 2,
+   "result": "listed",
+   "in_chain": false
+  },
+  {
+   "fault": 2,
+   "file": "shop/pricing.py",
+   "bug": "if subtotal < coupon[\"minimum\"] -> if subtotal > coupon[\"minimum\"]",
+   "shown": "$9.31",
+   "expected": "$8.38",
+   "seconds": 6.26,
+   "tried": 112,
+   "fixes": 4,
+   "asked": 0,
+   "left": 4,
+   "says": [
+    "the condition `subtotal > coupon[\"minimum\"]` is the wrong way round",
+    "`>` should be `==`",
+    "`>` should be `<=`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 3,
+   "file": "shop/pricing.py",
+   "bug": "coupon[\"percent\"] / 100 -> coupon[\"percent\"] / 10",
+   "shown": "$8.00",
+   "expected": "Free",
+   "seconds": 7.04,
+   "tried": 135,
+   "fixes": 27,
+   "asked": 1,
+   "left": 2,
+   "says": [
+    "should read `active`",
+    "`10` should be `100`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 4,
+   "file": "shop/pricing.py",
+   "bug": "0 if subtotal >= FREE -> 0 if subtotal < FREE",
+   "shown": "$8.00",
+   "expected": "Free",
+   "seconds": 7.15,
+   "tried": 135,
+   "fixes": 25,
+   "asked": 1,
+   "left": 8,
+   "says": [
+    "`-` should be `//`",
+    "`-` should be `/`",
+    "`100` should be `10000`"
+   ],
+   "rank": 6,
+   "result": "listed",
+   "in_chain": true
+  },
+  {
+   "fault": 5,
+   "file": "shop/pricing.py",
+   "bug": "line[\"unit_price\"] * line[\"quantity\"] -> line[\"unit_price\"] + line[\"quantity\"]",
+   "shown": "$8.00",
+   "expected": "Free",
+   "seconds": 6.33,
+   "tried": 120,
+   "fixes": 12,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "`+` should be `*`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 6,
+   "file": "shop/pricing.py",
+   "bug": "subtotal = 0 -> subtotal = 1",
+   "shown": "$8.44",
+   "expected": "$8.38",
+   "seconds": 7.05,
+   "tried": 131,
+   "fixes": 2,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "`1` should be `0`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 7,
+   "file": "shop/pricing.py",
+   "bug": "(subtotal - off) * TAX -> (subtotal + off) * TAX",
+   "shown": "$10.24",
+   "expected": "$8.38",
+   "seconds": 6.84,
+   "tried": 127,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`+` should be `-`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 8,
+   "file": "shop/pricing.py",
+   "bug": "round(subtotal - off + tax + send, 2) -> round(subtotal - off - tax + send, 2)",
+   "shown": "$111.32",
+   "expected": "$128.08",
+   "seconds": 7.78,
+   "tried": 157,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`-` should be `+`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 9,
+   "file": "shop/pricing.py",
+   "bug": "round(tax, 2) -> round(tax, 1)",
+   "shown": "$8.40",
+   "expected": "$8.38",
+   "seconds": 6.49,
+   "tried": 126,
+   "fixes": 4,
+   "asked": 0,
+   "left": 4,
+   "says": [
+    "`round()` changes the value",
+    "`1` should be `100`",
+    "`1` should be `10`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 10,
+   "file": "shop/pricing.py",
+   "bug": "not coupon[\"active\"] -> coupon[\"active\"]",
+   "shown": "$9.31",
+   "expected": "$8.38",
+   "seconds": 6.11,
+   "tried": 104,
+   "fixes": 2,
+   "asked": 0,
+   "left": 2,
+   "says": [
+    "`coupon[\"active\"]` is the wrong way round",
+    "the condition `coupon is None or coupon[\"active\"]` is the wrong way round"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 11,
+   "file": "shop/pricing.py",
+   "bug": "if product[\"sale_price\"] is not None -> if product[\"sale_price\"] is None",
+   "result": "crash"
+  },
+  {
+   "fault": 12,
+   "file": "shop/pricing.py",
+   "bug": "return product[\"sale_price\"] -> return product[\"price\"]",
+   "shown": "$35.00",
+   "expected": "$28.00",
+   "seconds": 5.22,
+   "tried": 65,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  },
+  {
+   "fault": 13,
+   "file": "shop/pricing.py",
+   "bug": "stock <= LOW_STOCK -> stock < LOW_STOCK",
+   "shown": "In stock",
+   "expected": "Only 5 left",
+   "seconds": 3.4,
+   "tried": 76,
+   "fixes": 7,
+   "asked": 2,
+   "left": 2,
+   "says": [
+    "`<` should be `<=`",
+    "`5` should be `6`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 14,
+   "file": "shop/pricing.py",
+   "bug": "LOW_STOCK = 5 -> LOW_STOCK = 4",
+   "shown": "In stock",
+   "expected": "Only 5 left",
+   "seconds": 3.27,
+   "tried": 76,
+   "fixes": 7,
+   "asked": 3,
+   "left": 1,
+   "says": [
+    "`4` should be `5`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 15,
+   "file": "shop/pricing.py",
+   "bug": "if stock == 0 -> if stock == 1",
+   "shown": "Only 0 left",
+   "expected": "Sold out",
+   "seconds": 6.1,
+   "tried": 78,
+   "fixes": 5,
+   "asked": 1,
+   "left": 3,
+   "says": [
+    "`1` should be `0`",
+    "`==` should be `<=`",
+    "`==` should be `<`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 16,
+   "file": "shop/api.py",
+   "bug": "product[\"price\"] - price -> product[\"price\"] + price",
+   "shown": "Save $63.00",
+   "expected": "Save $7.00",
+   "seconds": 5.95,
+   "tried": 89,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`+` should be `-`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 17,
+   "file": "shop/api.py",
+   "bug": "\"reviews\": product[\"reviews\"] -> \"reviews\": product[\"rating\"]",
+   "shown": "3.0 / 5 \u00b7 3 reviews",
+   "expected": "3.0 / 5 \u00b7 1 review",
+   "seconds": 4.83,
+   "tried": 83,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "should read `reviews`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 18,
+   "file": "shop/api.py",
+   "bug": "\"price\": price, -> \"price\": product[\"price\"],",
+   "shown": "$35.00",
+   "expected": "$28.00",
+   "seconds": 7.03,
+   "tried": 64,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  },
+  {
+   "fault": 19,
+   "file": "shop/api.py",
+   "bug": "ORDER BY p.price DESC -> ORDER BY p.price",
+   "shown": "Mug",
+   "expected": "Lamp",
+   "seconds": 3.13,
+   "tried": 50,
+   "fixes": 3,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "`ORDER BY p.price` is backwards"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 20,
+   "file": "shop/api.py",
+   "bug": "AVG(r.stars) -> MAX(r.stars)",
+   "shown": "5.0 / 5 \u00b7 2 reviews",
+   "expected": "4.5 / 5 \u00b7 2 reviews",
+   "seconds": 5.57,
+   "tried": 81,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`MAX(r.stars)` should be `AVG`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 21,
+   "file": "shop/api.py",
+   "bug": "LEFT JOIN review -> JOIN review",
+   "shown": "3 products",
+   "expected": "5 products",
+   "seconds": 7.81,
+   "tried": 124,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`JOIN review AS r ON r.product_id = p.id` should be a LEFT JOIN"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 22,
+   "file": "shop/api.py",
+   "bug": "SUM(l.quantity * l.unit_price) -> SUM(l.unit_price)",
+   "shown": "$20.50",
+   "expected": "$45.50",
+   "seconds": 8.88,
+   "tried": 88,
+   "fixes": 3,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "`SUM(l.unit_price)` ignores `quantity`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 23,
+   "file": "shop/api.py",
+   "bug": "l.unit_price) + o.shipping -> l.unit_price) - o.shipping",
+   "shown": "$29.50",
+   "expected": "$45.50",
+   "seconds": 9.58,
+   "tried": 98,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`SUM(l.quantity * l.unit_price) - o.shipping`: wrong operator"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 24,
+   "file": "shop/api.py",
+   "bug": "WHERE o.status <> 'cancelled' -> WHERE o.status = 'cancelled'",
+   "shown": "Mug",
+   "expected": "Lamp",
+   "seconds": 6.21,
+   "tried": 103,
+   "fixes": 2,
+   "asked": 0,
+   "left": 2,
+   "says": [
+    "`o.status = 'cancelled'`: wrong comparison",
+    "the filter `o.status = 'cancelled'` should not be there"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 25,
+   "file": "shop/api.py",
+   "bug": "ORDER BY sold DESC -> ORDER BY sold",
+   "shown": "Desk",
+   "expected": "Lamp",
+   "seconds": 6.14,
+   "tried": 103,
+   "fixes": 4,
+   "asked": 1,
+   "left": 3,
+   "says": [
+    "`ORDER BY sold` is backwards",
+    "`sold` should be `sale_price`",
+    "`sold` should be `product_id`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 26,
+   "file": "shop/api.py",
+   "bug": "if o[\"status\"] != \"cancelled\"] -> if o[\"status\"] == \"cancelled\"]",
+   "shown": "$45.50",
+   "expected": "$346.50",
+   "seconds": 10.55,
+   "tried": 107,
+   "fixes": 2,
+   "asked": 0,
+   "left": 2,
+   "says": [
+    "`==` should be `!=`",
+    "`==` should be `>`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 27,
+   "file": "shop/api.py",
+   "bug": "revenue / len(valid) -> revenue * len(valid)",
+   "shown": "$1039.50",
+   "expected": "$115.50",
+   "seconds": 10.96,
+   "tried": 119,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`*` should be `/`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 28,
+   "file": "shop/api.py",
+   "bug": "o[\"customer\"] for o in listed -> o[\"status\"] for o in listed",
+   "result": "same page"
+  },
+  {
+   "fault": 29,
+   "file": "shop/api.py",
+   "bug": "sum(o[\"total\"] for o in valid) -> sum(o[\"total\"] for o in listed)",
+   "shown": "$392.00",
+   "expected": "$346.50",
+   "seconds": 9.67,
+   "tried": 100,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  },
+  {
+   "fault": 30,
+   "file": "sql:",
+   "bug": "UPDATE product SET price = 4.0 WHERE id = 1",
+   "shown": "$8.00",
+   "expected": "Free",
+   "seconds": 8.0,
+   "tried": 121,
+   "fixes": 12,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "product.price (row 1) went from 40.0 to 4.0, by a write outside the app at 2026-12-26 19:50:03"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 31,
+   "file": "sql:",
+   "bug": "UPDATE cart_item SET quantity = 14 WHERE id = 3",
+   "shown": "14",
+   "expected": "4",
+   "seconds": 1.59,
+   "tried": 41,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "cart_item.quantity (row 3) went from 4 to 14, by a write outside the app at 2026-12-26 19:50:12"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 32,
+   "file": "sql:",
+   "bug": "UPDATE coupon SET minimum = 1000 WHERE code = 'SAVE10'",
+   "shown": "$9.31",
+   "expected": "$8.38",
+   "seconds": 6.2,
+   "tried": 113,
+   "fixes": 7,
+   "asked": 0,
+   "left": 7,
+   "says": [
+    "coupon.minimum (row 1) went from 100.0 to 1000.0, by a write outside the app at 2026-12-26 19:50:14",
+    "should read `active`",
+    "should read `percent`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 33,
+   "file": "sql:",
+   "bug": "DELETE FROM cart_item WHERE id = 2",
+   "shown": "4",
+   "expected": "1",
+   "seconds": 1.73,
+   "tried": 41,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "cart_item row 2: delete by a write outside the app at 2026-12-26 19:50:22"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 34,
+   "file": "sql:",
+   "bug": "UPDATE product SET stock = 0 WHERE id = 4",
+   "shown": "Sold out",
+   "expected": "Only 5 left",
+   "seconds": 4.13,
+   "tried": 63,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "product.stock (row 4) went from 5 to 0, by a write outside the app at 2026-12-26 19:50:24"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 35,
+   "file": "sql:",
+   "bug": "INSERT INTO review VALUES (7, 2, 1)",
+   "shown": "2.0 / 5 \u00b7 2 reviews",
+   "expected": "3.0 / 5 \u00b7 1 review",
+   "seconds": 5.63,
+   "tried": 84,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "review row 7: insert by a write outside the app at 2026-12-26 19:50:29"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 36,
+   "file": "sql:",
+   "bug": "UPDATE order_line SET unit_price = 0 WHERE id = 6",
+   "shown": "$88.83",
+   "expected": "$115.50",
+   "seconds": 11.29,
+   "tried": 120,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "order_line.unit_price (row 6) went from 40.0 to 0.0, by a write outside the app at 2026-12-26 19:50:36"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 37,
+   "file": "sql:",
+   "bug": "UPDATE orders SET status = 'cancelled' WHERE id = 2",
+   "shown": "Kettle",
+   "expected": "Lamp",
+   "seconds": 6.17,
+   "tried": 104,
+   "fixes": 10,
+   "asked": 2,
+   "left": 1,
+   "says": [
+    "orders.status (row 2) went from 'paid' to 'cancelled', by a write outside the app at 2026-12-26 19:50:48"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 38,
+   "file": "web/src/format.js",
+   "bug": "count === 1 -> count === 0",
+   "shown": "3.0 / 5 \u00b7 1 reviews",
+   "expected": "3.0 / 5 \u00b7 1 review",
+   "seconds": 5.59,
+   "tried": 79,
+   "fixes": 2,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "`0` should be `1`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 39,
+   "file": "web/src/format.js",
+   "bug": "rating.toFixed(1) -> rating.toFixed(0)",
+   "shown": "3 / 5 \u00b7 1 review",
+   "expected": "3.0 / 5 \u00b7 1 review",
+   "seconds": 6.01,
+   "tried": 76,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "`0` should be `1`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": false
+  },
+  {
+   "fault": 40,
+   "file": "web/src/format.js",
+   "bug": "${date}/${month} -> ${month}/${date}",
+   "shown": "12/05/2026",
+   "expected": "05/12/2026",
+   "seconds": 8.99,
+   "tried": 92,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  },
+  {
+   "fault": 41,
+   "file": "web/src/Catalog.jsx",
+   "bug": "product.saving > 0 -> product.saving >= 0",
+   "shown": "Save $0.00",
+   "expected": "Regular price",
+   "seconds": 6.45,
+   "tried": 88,
+   "fixes": 5,
+   "asked": 1,
+   "left": 2,
+   "says": [
+    "`>=` should be `>`",
+    "`0` should be `1`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 42,
+   "file": "web/src/Catalog.jsx",
+   "bug": "Save ${money(product.saving)} -> Save ${money(product.price)}",
+   "shown": "Save $28.00",
+   "expected": "Save $7.00",
+   "seconds": 6.51,
+   "tried": 89,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "should read `saving`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 43,
+   "file": "web/src/Cart.jsx",
+   "bug": "money(line.unit_price * line.quantity) -> money(line.unit_price)",
+   "shown": "$6.25",
+   "expected": "$25.00",
+   "seconds": 4.53,
+   "tried": 49,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  },
+  {
+   "fault": 44,
+   "file": "web/src/Cart.jsx",
+   "bug": "{money(line.unit_price)} -> {money(line.quantity)}",
+   "shown": "$4.00",
+   "expected": "$6.25",
+   "seconds": 4.48,
+   "tried": 47,
+   "fixes": 2,
+   "asked": 1,
+   "left": 1,
+   "says": [
+    "should read `unit_price`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 45,
+   "file": "web/src/Cart.jsx",
+   "bug": "totals.shipping === 0 -> totals.shipping !== 0",
+   "shown": "$0.00",
+   "expected": "Free",
+   "seconds": 8.88,
+   "tried": 129,
+   "fixes": 33,
+   "asked": 1,
+   "left": 8,
+   "says": [
+    "`!==` should be `===`",
+    "should read `subtotal`",
+    "should read `discount`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 46,
+   "file": "web/src/Cart.jsx",
+   "bug": "money(totals.tax) -> money(totals.discount)",
+   "shown": "$13.30",
+   "expected": "$8.38",
+   "seconds": 7.8,
+   "tried": 111,
+   "fixes": 1,
+   "asked": 0,
+   "left": 1,
+   "says": [
+    "should read `tax`"
+   ],
+   "rank": 1,
+   "result": "first",
+   "in_chain": true
+  },
+  {
+   "fault": 47,
+   "file": "web/src/Orders.jsx",
+   "bug": "order.total > max -> order.total < max",
+   "shown": "$0.00",
+   "expected": "$162.50",
+   "seconds": 10.76,
+   "tried": 101,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  },
+  {
+   "fault": 48,
+   "file": "web/src/Orders.jsx",
+   "bug": "order.status === \"paid\" -> order.status !== \"paid\"",
+   "result": "same page"
+  },
+  {
+   "fault": 49,
+   "file": "web/src/Orders.jsx",
+   "bug": "{day(order.placed)} -> {order.placed}",
+   "shown": "2026-12-05",
+   "expected": "05/12/2026",
+   "seconds": 5.71,
+   "tried": 92,
+   "fixes": 0,
+   "asked": 0,
+   "left": 0,
+   "says": [],
+   "rank": null,
+   "result": "none",
+   "in_chain": true
+  }
+ ]
+}
