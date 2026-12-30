@@ -14,6 +14,7 @@ NODES = []
 CURRENT = contextvars.ContextVar("why_trace", default=None)
 LIMIT = 400_000
 MUTATORS = {"append", "add", "extend", "insert", "update", "pop", "remove", "clear", "sort", "reverse", "setdefault"}
+CONTROL = ("BEGIN", "COMMIT", "END", "ROLLBACK")
 PLAIN = (int, float, str, bytes, bool, type(None), complex)
 
 
@@ -32,6 +33,11 @@ class Trace:
         self.pending = self.returned = self.root = self.last = None
         self.alive = []
         self.sql, self.undo, self.label = {}, None, None
+
+    @property
+    def trial(self):
+        """A request repeated with an edit. Nothing that it writes may stay."""
+        return bool(self.overrides or self.sql or self.undo)
 
     def event(self, nid, value, deps=(), extra=None):
         self.count += 1
@@ -56,6 +62,19 @@ class Trace:
 
     def origin(self, value):
         return None if isinstance(value, PLAIN) else self.objects.get(id(value)) or STATIC.objects.get(id(value))
+
+
+def statements(script):
+    """The statements of a script, without the ones that open or close a transaction."""
+    text = ""
+    for piece in script.split(";"):
+        text += piece + ";"
+        if sqlite3.complete_statement(text):
+            if text.strip(" \n\t;") and not text.lstrip().upper().startswith(CONTROL):
+                yield text
+            text = ""
+    if text.strip(" \n\t;"):
+        yield text
 
 
 STATIC = None
@@ -217,20 +236,34 @@ class Frame:
         return result
 
     def before_query(self, owner, name, args):
-        """Applies the edit under test: another query, or one write undone. It is never committed."""
+        """Applies the edit under test: another query, or one write undone. A trial is never committed."""
         trace, db = self.trace, owner if isinstance(owner, sqlite3.Connection) else owner.connection
-        if trace.undo and name == "commit":
+        if trace.trial and name == "commit":
             return None
+        if trace.trial and name == "rollback":
+            trace.items.pop(id(db), None)
         if not name.startswith("execute") or not args:
             return args
-        if trace.undo and id(db) not in trace.items:
+        word = args[0].lstrip()[:8].upper()
+        if trace.trial and word.startswith(CONTROL) and name == "execute":
+            return ("SELECT 1 WHERE 0",)
+        if trace.trial and id(db) not in trace.items and not word.startswith("PRAGMA"):
             trace.items[id(db)] = db
             db.execute("BEGIN") if not db.in_transaction else None
-            history.undo(db, trace.undo)
-        if trace.label and not args[0].lstrip()[:6].upper() == "SELECT":
+            if trace.undo:
+                history.undo(db, trace.undo)
+        if trace.label and not word.startswith("SELECT"):
             with contextlib.suppress(sqlite3.OperationalError):
                 db.execute("UPDATE _why_actor SET name = ?", (trace.label,))
+        if trace.trial and name == "executescript":
+            for statement in statements(args[0]):
+                db.execute(statement)
+            return None
         return (trace.sql.get(args[0], args[0]), *args[1:])
+
+    def context(self, value):
+        """`with db:` commits when it ends, so a trial gets the connection without that."""
+        return contextlib.nullcontext(value) if self.trace.trial and isinstance(value, sqlite3.Connection) else value
 
     def name(self, nid, name, value):
         frame, found = self, None
@@ -461,6 +494,9 @@ class Silent(Frame):
         return iter(iterable)
 
     def bind(self, name, value, default=None):
+        return value
+
+    def context(self, value):
         return value
 
     def alias(self, *args):

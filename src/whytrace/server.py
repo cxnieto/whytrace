@@ -76,7 +76,8 @@ class Why:
         trace = Trace({int(k): tuple(v) for k, v in change.get("py", {}).items()})
         trace.sql, trace.undo, trace.label = change.get("sql", {}), change.get("undo"), f"{scope['method']} {scope['path']}"
         key = uuid.uuid4().hex[:12]
-        self.traces[key] = trace
+        if not trace.trial:  # a kept trace keeps its connections open, and a trial has locks on them
+            self.traces[key] = trace
         while len(self.traces) > self.keep:
             self.traces.popitem(last=False)
 

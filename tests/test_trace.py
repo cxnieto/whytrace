@@ -1,4 +1,5 @@
 import asyncio
+import gc
 import json
 import sqlite3
 import textwrap
@@ -180,3 +181,39 @@ def test_a_bad_write_is_found_and_never_committed(client):
 
 def test_changes_are_only_tried_on_get(client):
     assert client.post("/api/cart", headers={"x-why-override": '{"py": {"1": ["not", null]}}'}).status_code == 400
+
+
+READS = {
+    "with": "with sqlite3.connect(p) as db:\n        return db.execute('SELECT a FROM t').fetchone()[0]",
+    "script": "db = sqlite3.connect(p)\n    a = db.execute('SELECT a FROM t').fetchone()[0]\n"
+    "    db.executescript('CREATE TABLE IF NOT EXISTS z(q); INSERT INTO z VALUES (1)')\n    db.commit()\n    return a",
+    "autocommit": "db = sqlite3.connect(p, isolation_level=None)\n    a = db.execute('SELECT a FROM t').fetchone()[0]\n"
+    "    db.execute('INSERT INTO log VALUES (1)')\n    return a",
+    "own transaction": "db = sqlite3.connect(p, isolation_level=None)\n    db.execute('BEGIN')\n"
+    "    a = db.execute('SELECT a FROM t').fetchone()[0]\n    db.execute('COMMIT')\n    return a",
+    "wal": "db = sqlite3.connect(p)\n    db.execute('PRAGMA journal_mode = WAL')\n    db.execute('INSERT INTO log VALUES (1)')\n"
+    "    db.commit()\n    return db.execute('SELECT a FROM t').fetchone()[0]",
+}
+
+
+@pytest.mark.parametrize("style", READS)
+def test_a_trial_leaves_the_database_as_it_was(tmp_path, style):
+    path = str(tmp_path / "t.db")
+    db = sqlite3.connect(path)
+    db.executescript("CREATE TABLE t(a); CREATE TABLE log(n); INSERT INTO t VALUES (4)")
+    history.watch(db)
+    db.execute("UPDATE t SET a = 14")
+    db.commit()
+    before = list(db.iterdump())
+    space = load(f"import sqlite3\ndef f(p):\n    {READS[style]}")
+    trace = Trace()
+    trace.undo, trace.label = history.changes(db, ["t"])[0], "GET /"
+    token = CURRENT.set(trace)
+    try:
+        assert space["f"](path) == 4
+    finally:
+        CURRENT.reset(token)
+    del trace
+    gc.collect()
+    assert list(db.iterdump()) == before
+    db.execute("UPDATE t SET a = 1")

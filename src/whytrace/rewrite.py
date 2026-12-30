@@ -245,7 +245,7 @@ class Rewriter(ast.NodeTransformer):
     def visit_With(self, node):
         bound = []
         for item in node.items:
-            item.context_expr = self.visit(item.context_expr)
+            item.context_expr = self.do("context", self.visit(item.context_expr))
             if isinstance(item.optional_vars, ast.Name):
                 name = item.optional_vars.id
                 bound.append(ast.Expr(self.do("alias", ast.Constant(name), ast.Name(name, ast.Load()))))
